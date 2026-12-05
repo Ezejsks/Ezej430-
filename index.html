@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <title>Flashbox</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f2c95c%22/%3E%3Ctext x=%2216%22 y=%2223%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2222%22 fill=%22%2317130a%22%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="touch.css">
+  <link rel="stylesheet" href="conversation.css">
+  <link rel="stylesheet" href="library.css">
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="comments.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Flashbox home"><span class="brand-mark">F</span><span>flashbox</span></a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
+        <button class="project-files-button" id="settings-open" type="button" aria-haspopup="dialog">Settings</button>
+        <button class="project-files-button" id="project-files-button" type="button" aria-expanded="false" aria-controls="game-library">Project Files <span aria-hidden="true">▾</span></button>
+        <label class="open-button" for="file-input" title="Open a game (Ctrl/⌘+O)">Open a game <span aria-hidden="true">↗</span></label>
+      </div>
+      <input id="file-input" type="file" accept=".swf,application/x-shockwave-flash" hidden>
+    </header>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-head"><h2 id="settings-title">Settings</h2><button class="settings-close" id="settings-close" type="button" aria-label="Close settings">×</button></div>
+      <section class="settings-group" aria-labelledby="general-settings-title">
+        <h3 id="general-settings-title">General</h3>
+        <label class="setting-row" for="theme-setting"><span>Appearance</span><select id="theme-setting"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label class="setting-row" for="recent-setting"><span>Show recent games</span><input id="recent-setting" type="checkbox" checked></label>
+        <label class="setting-row" for="keyboard-setting"><span>Full on-screen keyboard</span><input id="keyboard-setting" type="checkbox"></label>
+      </section>
+      <section class="settings-group" aria-labelledby="my-games-title">
+        <h3 id="my-games-title">Your games</h3>
+        <button class="add-swf-button" id="add-swf-button" type="button">＋ Add a SWF</button>
+        <input id="custom-swf-input" type="file" accept=".swf,application/x-shockwave-flash" hidden>
+        <p class="custom-swf-status" id="custom-swf-status" role="status" aria-live="polite">Added games stay on this device.</p>
+      </section>
+      <section class="settings-group advanced-settings" aria-labelledby="advanced-settings-title">
+        <h3 id="advanced-settings-title">Advanced</h3>
+        <label class="setting-row" for="full-ui-setting"><span>Start with full controls</span><input id="full-ui-setting" type="checkbox"></label>
+      </section>
+    </dialog>
+    <nav class="game-library" id="game-library" aria-label="Project games" hidden>
+      <label class="game-search"><span class="visually-hidden">Filter games</span><input id="game-filter" type="search" placeholder="Find a game…" autocomplete="off"></label>
+      <p class="filter-empty" id="filter-empty" hidden>No games match that search.</p>
+      <button class="library-button" type="button" data-game-path="uploads/superChickSisters.swf" data-game-name="Super Chick Sisters.swf">Super Chick Sisters</button>
+      <button class="library-button" type="button" data-game-path="uploads/pirates-gv.swf" data-game-name="Pirates.swf">Pirates</button>
+      <button class="library-button" type="button" data-game-path="uploads/Mario_s_Ristorante.swf" data-game-name="Mario's Ristorante.swf">Mario’s Ristorante</button>
+      <button class="library-button" type="button" data-game-path="uploads/cooking-mama.swf" data-game-name="Cooking Mama.swf">Cooking Mama</button>
+      <button class="library-button" type="button" data-game-path="uploads/Tanooki.swf" data-game-name="Tanooki.swf">Tanooki</button>
+      <button class="library-button" type="button" data-game-path="uploads/PETA.swf" data-game-name="PETA.swf">PETA</button>
+      <button class="library-button" type="button" data-game-path="uploads/365143_Impossible_Quiz_Deluxe_NG..swf" data-game-name="Impossible Quiz Deluxe.swf">Impossible Quiz Deluxe</button>
+      <button class="library-button" type="button" data-game-path="unfair_mario.swf" data-game-name="Unfair Mario.swf">Unfair Mario</button>
+      <button class="library-button" type="button" data-game-path="ibeatallthelevels......Super-Mario-Bomber-Man.swf" data-game-name="Super Mario Bomber-Man.swf">Super Mario Bomber-Man</button>
+      <button class="library-button" type="button" data-game-path="uploads/sonic_rushing.swf" data-game-name="sonic_rushing.swf">Sonic Rushing</button>
+      <button class="library-button" type="button" data-game-path="uploads/cr2.swf" data-game-name="cr2.swf">CR2</button>
+      <button class="library-button" type="button" data-game-path="uploads/xword_spongebob.swf" data-game-name="xword_spongebob.swf">SpongeBob Xword</button>
+      <button class="library-button" type="button" data-game-path="uploads/iDefeatPsychos.swf" data-game-name="iDefeatPsychos.swf">iDefeatPsychos</button>
+      <button class="library-button" type="button" data-game-path="uploads/vox_populi_vox_dei.swf" data-game-name="vox_populi_vox_dei.swf">Vox Populi Vox Dei</button>
+      <button class="library-button" type="button" data-game-path="uploads/404463_The_Visitor.swf" data-game-name="The Visitor.swf">The Visitor</button>
+      <div class="custom-games" id="custom-games" hidden><div class="recent-label">YOUR SWFS · THIS DEVICE</div><div class="custom-list" id="custom-list"></div></div>
+      <div class="recent-games" id="recent-games" hidden><div class="recent-label">RECENT · THIS DEVICE</div><div class="recent-list" id="recent-list"></div></div>
+    </nav>
+    <section class="stage" id="stage" aria-label="Flash game player">
+      <div class="empty-state" id="empty-state">
+        <div class="spark" aria-hidden="true">✳</div>
+        <h1>Bring a game back.</h1>
+        <p>Drop a <strong>.swf</strong> file here to play it in your browser.</p>
+        <button class="choose-button" id="choose-button" type="button">Choose a SWF</button>
+      </div>
+      <div class="player-mount" id="player-mount" hidden></div>
+      <canvas class="draw-layer" id="draw-layer" aria-label="Game drawing layer"></canvas>
+      <div class="touch-controls" id="touch-controls" aria-label="Touch game controls" hidden>
+        <div class="full-keyboard" id="full-keyboard" aria-label="Full on-screen keyboard" hidden></div>
+        <div class="touch-defaults" id="touch-defaults">
+        <div class="touch-dpad" aria-label="Directional controls">
+          <button type="button" data-game-key="ArrowUp" aria-label="Up">↑</button>
+          <button type="button" data-game-key="ArrowLeft" aria-label="Left">←</button>
+          <button type="button" data-game-key="ArrowRight" aria-label="Right">→</button>
+          <button type="button" data-game-key="ArrowDown" aria-label="Down">↓</button>
+        </div>
+        <div class="touch-actions" aria-label="Action controls">
+          <button type="button" data-game-key="KeyZ" aria-label="Z action">Z</button>
+          <button type="button" data-game-key="KeyX" aria-label="X action">X</button>
+          <button class="touch-space" type="button" data-game-key="Space" aria-label="Space">SPACE</button>
+          <button type="button" data-game-key="Escape" aria-label="Escape">ESC</button>
+          <button type="button" data-game-key="Enter" aria-label="Enter">↵</button>
+          <button type="button" data-game-key="ShiftLeft" aria-label="Shift">SHIFT</button>
+          <button type="button" data-game-key="ControlLeft" aria-label="Control">CTRL</button>
+          <button class="touch-keyboard-toggle" id="keyboard-open" type="button" aria-label="Show full keyboard" aria-expanded="false" aria-controls="full-keyboard" title="Show full keyboard" hidden>⌨</button>
+        </div>
+        </div>
+      </div>
+      <div class="touch-cursor" id="touch-cursor" aria-hidden="true"></div>
+      <div class="drop-overlay" id="drop-overlay" aria-hidden="true">Drop to play</div>
+    </section>
+    <div class="game-bar" id="game-bar" hidden>
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="filename" id="filename"></span>
+      <button class="replace-button" id="replace-button" type="button">Open another</button>
+    </div>
+    <div class="game-controls simple-ui" id="game-controls" hidden>
+      <label class="corrupt-control" for="corrupt-range"><span>Impact</span><input id="corrupt-range" type="range" min="1" max="100" value="25" aria-label="Corruption intensity"><output id="corrupt-value" for="corrupt-range">25%</output></label>
+      <fieldset class="corrupt-targets" aria-label="Corruption targets"><label><input type="checkbox" value="graphics" checked> Graphics &amp; images</label><label><input type="checkbox" value="audio" checked> Audio</label><label><input type="checkbox" value="video" checked> Video</label><label><input type="checkbox" value="login" checked> Login</label><label><input type="checkbox" value="text" checked> Text</label><label><input type="checkbox" value="timing"> Timing</label></fieldset>
+      <select id="corrupt-mode" aria-label="Corruption pattern">
+        <optgroup label="Modes">
+          <option value="random">Random bytes</option><option value="bitflip">Bit flip</option><option value="invert">Invert</option><option value="xor">XOR noise</option><option value="shift">Bit shift</option><option value="nudge">Nudge</option>
+          <option value="burst">Byte burst</option><option value="spray">Static spray</option><option value="echo">Echo</option><option value="stutter">Stutter</option><option value="shuffle">Shuffle blocks</option><option value="reverse">Reverse chunks</option>
+          <option value="smear">Smear</option><option value="drift">Drift</option><option value="ripple">Ripple</option><option value="bleed">Bleed</option>
+        </optgroup>
+        <optgroup label="Mixes"><option value="surprise">Surprise</option><option value="chaos">Chaos</option></optgroup>
+      </select>
+      <button class="small-button corrupt-button" id="corrupt-button" type="button">Corrupt game</button>
+      <span class="mode-result" id="mode-result" aria-live="polite"></span>
+      <button class="small-button" id="reset-button" type="button">Reset</button>
+      <button class="small-button fullscreen-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen">⛶ <span>Fullscreen</span></button>
+      <button class="small-button draw-toggle" id="draw-toggle" type="button" aria-pressed="false" hidden>Draw over game</button>
+      <button class="small-button" id="clear-drawing" type="button" hidden>Clear drawing</button>
+      <button class="small-button ui-mode-toggle" id="ui-mode-toggle" type="button" aria-pressed="false" aria-controls="game-controls">Full UI</button>
+    </div>
+    <section class="post-corruption" id="post-corruption" aria-label="Post corrupted game" hidden>
+      <label class="post-attachment" for="post-copy">Corrupted game attached <span id="post-filename"></span></label>
+      <div class="post-row"><textarea id="post-copy" rows="2" maxlength="500" placeholder="Add a note about your corruption…" aria-label="Comment text"></textarea><button class="small-button corrupt-button" id="post-button" type="button">Post to comments</button></div>
+      <div class="post-status" id="post-status" role="status" aria-live="polite"></div>
+    </section>
+    <section class="conversation" id="conversation" aria-label="Project conversation">
+      <div class="conversation-head"><h2>Conversation</h2><span id="conversation-count" aria-live="polite"></span></div>
+      <form class="comment-composer" id="comment-composer">
+        <textarea id="comment-input" rows="2" maxlength="1000" placeholder="Say something…" aria-label="Write a comment" required></textarea>
+        <button class="small-button corrupt-button" type="submit">Post to comments</button>
+      </form>
+      <div class="conversation-status" id="conversation-status" role="status" aria-live="polite"></div>
+      <div class="comment-list" id="comment-list" aria-live="polite"></div>
+    </section>
+    <div class="error" id="error" role="status" hidden></div>
+  </main>
+</body>
+</html>
